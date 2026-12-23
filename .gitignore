@@ -13,3 +13,4 @@ live.duckdb
 live.duckdb.wal
 target_live/
 __pycache__/
+.coverage
