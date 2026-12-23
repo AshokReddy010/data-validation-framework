@@ -18,7 +18,7 @@ jobs:
         run: python scripts/run_checks.py
         env:
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: validation-report
           path: reports/
