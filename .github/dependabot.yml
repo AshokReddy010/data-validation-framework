@@ -4,6 +4,8 @@ updates:
   - package-ecosystem: pip
     directory: /
     schedule: { interval: weekly, day: monday }
+    # Raise a range only when a new release falls outside it; minimums are not bumped for their own sake.
+    versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 5
     groups:
       python: { patterns: ["*"], update-types: [minor, patch] }
