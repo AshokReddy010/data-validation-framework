@@ -2,15 +2,20 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: pytest -q unit_tests
+      - run: ruff check .
+      - run: pytest -q unit_tests --cov=scripts --cov-report=term-missing --cov-fail-under=80
